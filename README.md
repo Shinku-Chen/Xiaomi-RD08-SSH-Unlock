@@ -61,7 +61,31 @@ ssh -F NUL -i ./rd08-keys/id_rsa_rd08 \
 
 - [docs/rd08-1.1.123-ssh-unlock.md](docs/rd08-1.1.123-ssh-unlock.md)：完整步骤、载荷原理、实测过程、坑和回滚
 - [tools/rd08_ssh_unlock.py](tools/rd08_ssh_unlock.py)：生成密钥/stage、LAN HTTP、发送注入、检查端口
+- [tools/miwifi_backup.py](tools/miwifi_backup.py)：小米配置备份的离线解密、重加密与字段检查
 - [templates/cleanup_rd08.sh](templates/cleanup_rd08.sh)：清理临时 SSH 并恢复 dropbear 启动脚本
+
+## 配置备份加解密
+
+`tools/miwifi_backup.py` 可以解密/重加密小米路由器的配置备份 `YYYY-MM-DD--HH_MM_SS.tar.gz`（在 RD08 1.1.123 上验证）：
+
+```bash
+# 只查看 mi_lan_info.dhcp 里的 IPv6/DNS 字段，不落盘明文
+py -3 tools/miwifi_backup.py inspect backup.tar.gz \
+  --sn <SN> --lan-mac <LAN_MAC> \
+  --path mi_lan_info.dhcp --keys ra,ra_dns,dns_service,dhcpv6,ra_flags
+
+# 解密为可编辑 JSON（含敏感信息，注意文件权限）
+py -3 tools/miwifi_backup.py decrypt backup.tar.gz config.json \
+  --sn <SN> --lan-mac <LAN_MAC>
+
+# 修改 JSON 后重新加密成备份包
+py -3 tools/miwifi_backup.py encrypt config.json repacked.tar.gz \
+  --sn <SN> --lan-mac <LAN_MAC>
+```
+
+- `cfg_backup.des` 是模块列表；`cfg_backup.mbu` 是加密 JSON（AES-128 CBC 变体），密钥由 SN 前 5 位 + LAN MAC 派生，备份与设备绑定。
+- `mi_lan_info` 保存 `network.lan` 和 `dhcp.lan`，因此 `ra`、`ra_dns`、`dns_service`、`dhcpv6`、`ra_flags` 等 IPv6 配置也在备份中。
+- 解密后的 JSON 包含 Wi-Fi、管理员和宽带凭据，不要提交到仓库或公开分享。
 
 ## 安全约束
 
@@ -79,6 +103,7 @@ ssh -F NUL -i ./rd08-keys/id_rsa_rd08 \
 - [leafnsand/xiaomi-rp01-root](https://github.com/leafnsand/xiaomi-rp01-root) — 链 B 的发现与实现（上游致谢）。
 - [h2ls/xiaomi-rd08-ssh](https://github.com/h2ls/xiaomi-rd08-ssh) — RD08 相关 SSH 解锁资料。
 - [openwrt-xiaomi/xmir-patcher](https://github.com/openwrt-xiaomi/xmir-patcher) — 小米路由器通用固件补丁工具。
+- [karuboniru/miwifi-backup](https://github.com/karuboniru/miwifi-backup) — MiWiFi 配置备份格式与加密算法参考；本项目 `miwifi_backup.py` 为独立实现。
 - [Soraray/BE6500-SSH-Tutorial](https://github.com/Soraray/BE6500-SSH-Tutorial) — BE6500 系列原厂固件 SSH 解锁记录（注意其测试固件是 RN02 / 1.0.64，不是 RD08 / 1.1.123）。
 - [cyyjs/be6500-ssh](https://github.com/cyyjs/be6500-ssh) — BE6500 `local_access/set_global_enable` 注入示例。
 

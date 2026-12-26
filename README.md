@@ -63,6 +63,7 @@ ssh -F NUL -i ./rd08-keys/id_rsa_rd08 \
 - [tools/rd08_ssh_unlock.py](tools/rd08_ssh_unlock.py)：生成密钥/stage、LAN HTTP、发送注入、检查端口
 - [tools/miwifi_backup.py](tools/miwifi_backup.py)：小米配置备份的离线解密、重加密与字段检查
 - [examples/rd08-1.1.123-config.sanitized.json](examples/rd08-1.1.123-config.sanitized.json)：脱敏后的配置样例
+- [skills/xiaomi-router-ipv6-dns/SKILL.md](skills/xiaomi-router-ipv6-dns/SKILL.md)：同步自 Shinku 的 IPv6 DNS 配置 skill
 - [templates/cleanup_rd08.sh](templates/cleanup_rd08.sh)：清理临时 SSH 并恢复 dropbear 启动脚本
 
 ## 配置备份加解密
@@ -88,6 +89,14 @@ py -3 tools/miwifi_backup.py encrypt config.json repacked.tar.gz \
 - `mi_lan_info` 保存 `network.lan` 和 `dhcp.lan`，因此 `ra`、`ra_dns`、`dns_service`、`dhcpv6`、`ra_flags` 等 IPv6 配置也在备份中。
 - 解密后的 JSON 包含 Wi-Fi、管理员和宽带凭据，不要提交到仓库或公开分享。
 - `examples/rd08-1.1.123-config.sanitized.json` 是脱敏样例：Wi-Fi、管理员凭据、SSID、MAC、ClientID、DNS 等已替换为 `<...>` 占位符；结构和 IPv6/DHCP 关键项保持原样，不能直接用于恢复。
+
+## IPv6 DNS Skill
+
+`skills/xiaomi-router-ipv6-dns/` 同步自个人 Shinku 仓库的同名 skill，作为公开镜像保留：
+
+- `SKILL.md`：光猫 / 小米路由器 IPv6 DNS 配置，包括 RD08 保留 IPv6 但关闭 IPv6 DNS 下发的 UCI 流程、配置备份核对，以及**通过解密/修改备份 JSON 再恢复来关闭 IPv6 DNS 下发**的方法。
+- `scripts/miwifi_backup.py`：skill 自带的配置备份加解密脚本，与 `tools/miwifi_backup.py` 相同。
+- 如果本目录与 Shinku 源 skill 不一致，以 Shinku 源文件为准并重新同步；请勿把真实 SN、LAN MAC、备份明文或个人网络配置提交进本仓库。
 
 ## 安全约束
 

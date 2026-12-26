@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+rd08-stage/
+rd08-keys/
+*.log

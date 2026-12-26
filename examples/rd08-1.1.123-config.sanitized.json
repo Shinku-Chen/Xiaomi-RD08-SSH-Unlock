@@ -1,0 +1,540 @@
+{
+  "description": [
+    "mi_wifi_info",
+    "mi_network_info",
+    "mi_lan_info",
+    "mi_basic_info"
+  ],
+  "config": {
+    "mi_wifi_info": {
+      "5g": {
+        "bsd": "1",
+        "ssid": "<SSID_5G>",
+        "encryption": "psk2",
+        "ax": 0,
+        "on": "0",
+        "ssidHtmlEncode": 1,
+        "password": "<WIFI_PASSWORD_5G>",
+        "bandwidth": "0",
+        "wifiIndex": 2,
+        "txpwr": "max",
+        "txbf": "3",
+        "hidden": "0",
+        "channel": "0"
+      },
+      "mlo": 1,
+      "24g": {
+        "bsd": "1",
+        "ssid": "<SSID_2G>",
+        "encryption": "psk2",
+        "ax": 0,
+        "on": "0",
+        "ssidHtmlEncode": 1,
+        "password": "<WIFI_PASSWORD_2G>",
+        "bandwidth": "20",
+        "wifiIndex": 1,
+        "txpwr": "max",
+        "txbf": "3",
+        "hidden": "0",
+        "channel": "auto"
+      }
+    },
+    "mi_network_info": {
+      "wan": [
+        {
+          "wansec": "wan_2",
+          "waninfo": {
+            ".name": "wan_2",
+            ".type": "interface",
+            "disabled": "1",
+            "ipv6": "0",
+            "wantype": "eth",
+            "macaddr": "<MAC_ADDRESS>",
+            "proto": "dhcp",
+            ".anonymous": false
+          }
+        },
+        {
+          "wansec": "wan",
+          "waninfo": {
+            ".name": "wan",
+            "proto": "dhcp",
+            "dns": [
+              "<DNS_1>",
+              "<DNS_2>"
+            ],
+            "mtu": "1500",
+            "peerdns": "0",
+            "ifname": "eth0.1",
+            "ipv6": "1",
+            ".type": "interface",
+            "macaddr": "<MAC_ADDRESS>",
+            "wantype": "eth",
+            ".anonymous": false
+          }
+        },
+        {
+          "wansec": "wan6",
+          "waninfo": {
+            ".name": "wan6",
+            "proto": "dhcpv6",
+            "reqaddress": "try",
+            "reqprefix": "auto",
+            "ifname": "eth0.1",
+            ".type": "interface",
+            "clientid": "<CLIENT_ID>",
+            "wantype": "eth",
+            ".anonymous": false
+          }
+        }
+      ],
+      "port_service": {
+        "lag_attr": {
+          ".name": "lag_attr",
+          ".type": "attr",
+          "mode": "2",
+          ".anonymous": false,
+          ".index": 9
+        },
+        "lag": {
+          ".name": "lag",
+          ".type": "service",
+          "enable": "0",
+          ".anonymous": false,
+          ".index": 3
+        },
+        "iptv": {
+          ".name": "iptv",
+          ".type": "service",
+          "enable": "0",
+          ".anonymous": false,
+          ".index": 4
+        },
+        "wan_2": {
+          ".name": "wan_2",
+          ".type": "service",
+          "type": "eth",
+          "enable": "0",
+          "wandt": "0",
+          ".anonymous": false,
+          ".index": 2
+        },
+        "wantag_attr": {
+          ".name": "wantag_attr",
+          ".type": "attr",
+          "profile": "0",
+          "vid": "-1",
+          "priority": "-1",
+          ".anonymous": false,
+          ".index": 7
+        },
+        "settings": {
+          ".name": "settings",
+          ".type": "common",
+          "ap_services": "lag",
+          "router_services": "game lag iptv wan wan_2",
+          ".anonymous": false,
+          ".index": 0
+        },
+        "wan": {
+          ".name": "wan",
+          ".anonymous": false,
+          "link_mode": "0",
+          "ports": "1",
+          "wandt": "0",
+          ".index": 1,
+          "enable": "1",
+          "mode": "1",
+          ".type": "service",
+          "type": "eth"
+        },
+        "wandt_attr": {
+          "log_level": "6",
+          ".anonymous": false,
+          "detect_interval": "4000",
+          "mac": "<MAC_ADDRESS>",
+          "enable": "1",
+          ".index": 6,
+          "ports": "1 2 3 4",
+          "send_interval": "2000",
+          ".name": "wandt_attr",
+          ".type": "attr",
+          "send_times": "2",
+          "detect_times": "-1"
+        },
+        "iptv_attr": {
+          ".name": "iptv_attr",
+          ".anonymous": false,
+          "lan_egress_tag": "0",
+          "vid": "-1",
+          ".index": 8,
+          "wan_egress_tag": "1",
+          "priority": "-1",
+          ".type": "attr",
+          "profile": "0"
+        },
+        "game": {
+          ".name": "game",
+          ".type": "service",
+          "enable": "0",
+          ".anonymous": false,
+          ".index": 5
+        }
+      },
+      "multiwan": {
+        "wan_m1_w3": {
+          ".name": "wan_m1_w3",
+          ".type": "member",
+          "weight": "3",
+          "metric": "1",
+          ".index": 5,
+          ".anonymous": false,
+          "interface": "wan"
+        },
+        "wanb_m1_w2": {
+          ".name": "wanb_m1_w2",
+          ".type": "member",
+          "weight": "2",
+          "metric": "1",
+          ".index": 7,
+          ".anonymous": false,
+          "interface": "wan_2"
+        },
+        "wanb6_m1_wx": {
+          ".name": "wanb6_m1_wx",
+          ".type": "member",
+          "weight": "1",
+          "metric": "1",
+          ".index": 16,
+          ".anonymous": false,
+          "interface": "wan6_2"
+        },
+        "wan6_2": {
+          "enabled": "0",
+          ".anonymous": false,
+          "track_ip": [
+            "2001:4860:4860::8844",
+            "2620:0:ccd::2"
+          ],
+          "up": "3",
+          "reliability": "1",
+          "flush_conntrack": "auto",
+          "bandwidth": "0",
+          ".name": "wan6_2",
+          ".index": 4,
+          "count": "4",
+          "interval": "3",
+          "family": "ipv6",
+          "timeout": "2",
+          "down": "2",
+          ".type": "interface"
+        },
+        "wanb_m2_w2": {
+          ".name": "wanb_m2_w2",
+          ".type": "member",
+          "weight": "2",
+          "metric": "2",
+          ".index": 8,
+          ".anonymous": false,
+          "interface": "wan_2"
+        },
+        "wan_wanb": {
+          ".name": "wan_wanb",
+          ".type": "policy",
+          "use_member": [
+            "wan_m1_w3",
+            "wanb_m2_w2",
+            "wan6_m1_w3",
+            "wanb6_m2_w2"
+          ],
+          ".anonymous": false,
+          ".index": 20
+        },
+        "wanb6_m2_w2": {
+          ".name": "wanb6_m2_w2",
+          ".type": "member",
+          "weight": "2",
+          "metric": "2",
+          ".index": 12,
+          ".anonymous": false,
+          "interface": "wan6_2"
+        },
+        "default_rule": {
+          ".name": "default_rule",
+          ".type": "rule",
+          "use_policy": "balanced",
+          "family": "ipv4",
+          "dest_ip": "0.0.0.0/0",
+          ".anonymous": false,
+          ".index": 25
+        },
+        "globals": {
+          ".name": "globals",
+          ".type": "globals",
+          "mmx_mask": "0x3F00",
+          "local_source": "lan",
+          "enabled": "0",
+          "mode": "0",
+          ".anonymous": false,
+          ".index": 0
+        },
+        "wan": {
+          ".name": "wan",
+          "track_ip": [
+            "223.5.5.5",
+            "180.76.76.76",
+            "119.29.29.29"
+          ],
+          "failure_loss": "75",
+          "bandwidth": "0",
+          "flush_conntrack": "auto",
+          "interval": "3",
+          "enabled": "1",
+          ".type": "interface",
+          "timeout": "2",
+          "recovery_latency": "500",
+          "reliability": "1",
+          "up": "3",
+          ".index": 1,
+          "count": "4",
+          "failure_latency": "1000",
+          "family": "ipv4",
+          ".anonymous": false,
+          "down": "2",
+          "recovery_loss": "5"
+        },
+        "wan_m2_w3": {
+          ".name": "wan_m2_w3",
+          ".type": "member",
+          "weight": "3",
+          "metric": "2",
+          ".index": 6,
+          ".anonymous": false,
+          "interface": "wan"
+        },
+        "https": {
+          ".name": "https",
+          ".anonymous": false,
+          "dest_port": "443",
+          ".index": 24,
+          "use_policy": "balanced",
+          "family": "ipv4",
+          "sticky": "1",
+          ".type": "rule",
+          "proto": "tcp"
+        },
+        "wan6_m1_wx": {
+          ".name": "wan6_m1_wx",
+          ".type": "member",
+          "weight": "1",
+          "metric": "1",
+          ".index": 15,
+          ".anonymous": false,
+          "interface": "wan6"
+        },
+        "wan6_m2_w3": {
+          ".name": "wan6_m2_w3",
+          ".type": "member",
+          "weight": "3",
+          "metric": "2",
+          ".index": 10,
+          ".anonymous": false,
+          "interface": "wan6"
+        },
+        "wanb_rule": {
+          ".name": "wanb_rule",
+          ".type": "rule",
+          "use_policy": "wanb_only",
+          "family": "ipv4",
+          "ipset": "mwan3_wan_2_devices",
+          ".anonymous": false,
+          ".index": 22
+        },
+        "wan_m1_wx": {
+          ".name": "wan_m1_wx",
+          ".type": "member",
+          "weight": "1",
+          "metric": "1",
+          ".index": 13,
+          ".anonymous": false,
+          "interface": "wan"
+        },
+        "wanb_only": {
+          ".name": "wanb_only",
+          ".type": "policy",
+          "use_member": [
+            "wanb_m1_w2",
+            "wanb6_m1_w2"
+          ],
+          ".anonymous": false,
+          ".index": 18
+        },
+        "wan6": {
+          "enabled": "0",
+          ".anonymous": false,
+          "track_ip": [
+            "2001:4860:4860::8844",
+            "2620:0:ccd::2"
+          ],
+          "failure_loss": "75",
+          "flush_conntrack": "auto",
+          "reliability": "2",
+          "bandwidth": "0",
+          "up": "3",
+          ".name": "wan6",
+          ".index": 2,
+          "count": "4",
+          "interval": "3",
+          "family": "ipv6",
+          "timeout": "2",
+          "down": "2",
+          ".type": "interface"
+        },
+        "wanb6_m1_w2": {
+          ".name": "wanb6_m1_w2",
+          ".type": "member",
+          "weight": "2",
+          "metric": "1",
+          ".index": 11,
+          ".anonymous": false,
+          "interface": "wan6_2"
+        },
+        "wan6_m1_w3": {
+          ".name": "wan6_m1_w3",
+          ".type": "member",
+          "weight": "3",
+          "metric": "1",
+          ".index": 9,
+          ".anonymous": false,
+          "interface": "wan6"
+        },
+        "balanced": {
+          ".name": "balanced",
+          ".type": "policy",
+          "use_member": [
+            "wan_m1_wx",
+            "wanb_m1_wx",
+            "wan6_m1_wx",
+            "wanb6_m1_wx"
+          ],
+          ".anonymous": false,
+          ".index": 19
+        },
+        "wan_only": {
+          ".name": "wan_only",
+          ".type": "policy",
+          "use_member": [
+            "wan_m1_w3",
+            "wan6_m1_w3"
+          ],
+          ".anonymous": false,
+          ".index": 17
+        },
+        "wanb_m1_wx": {
+          ".name": "wanb_m1_wx",
+          ".type": "member",
+          "weight": "1",
+          "metric": "1",
+          ".index": 14,
+          ".anonymous": false,
+          "interface": "wan_2"
+        },
+        "wan_rule": {
+          ".name": "wan_rule",
+          ".type": "rule",
+          "use_policy": "wan_only",
+          "family": "ipv4",
+          "ipset": "mwan3_wan_devices",
+          ".anonymous": false,
+          ".index": 23
+        },
+        "wan_2": {
+          ".name": "wan_2",
+          "track_ip": [
+            "223.5.5.5",
+            "180.76.76.76",
+            "119.29.29.29"
+          ],
+          "failure_loss": "75",
+          "bandwidth": "0",
+          "flush_conntrack": "auto",
+          "interval": "3",
+          "enabled": "1",
+          ".type": "interface",
+          "timeout": "2",
+          "recovery_latency": "500",
+          "reliability": "1",
+          "up": "3",
+          ".index": 3,
+          "count": "4",
+          "failure_latency": "1000",
+          "family": "ipv4",
+          ".anonymous": false,
+          "down": "2",
+          "recovery_loss": "5"
+        },
+        "wanb_wan": {
+          ".name": "wanb_wan",
+          ".type": "policy",
+          "use_member": [
+            "wan_m2_w3",
+            "wanb_m1_w2",
+            "wan6_m2_w3",
+            "wanb6_m1_w2"
+          ],
+          ".anonymous": false,
+          ".index": 21
+        }
+      }
+    },
+    "mi_lan_info": {
+      "network": {
+        ".name": "lan",
+        ".anonymous": false,
+        "ipaddr": "192.168.31.1",
+        "netmask": "255.255.255.0",
+        "ifname": "eth0.2 eth1.3 eth1.4",
+        "ip6ifaceid": "eui64",
+        "proto": "static",
+        ".type": "interface",
+        "multicast_querier": "0",
+        "igmp_snooping": "0",
+        "ip6assign": "64",
+        "macaddr": "<MAC_ADDRESS>",
+        "force_link": "1",
+        "type": "bridge"
+      },
+      "dhcp": {
+        ".name": "lan",
+        "dns2": "<DNS2>",
+        "dhcpv6": "disabled",
+        "leasetime": "720m",
+        "ra_preference": "high",
+        "force": "1",
+        "interface": "lan",
+        ".type": "dhcp",
+        "ndp": "hybrid",
+        "dns1": "<DNS1>",
+        "router": "192.168.31.1",
+        "ra_lifetime": "1800",
+        ".anonymous": false,
+        "ra_flags": [
+          "none"
+        ],
+        "ra": "server",
+        "ra_dns": "0",
+        "dns_service": "0",
+        "start": "10",
+        "ra_maxinterval": "20",
+        "limit": "245",
+        "ra_default": "1"
+      }
+    },
+    "mi_basic_info": {
+      "location": "<LOCATION>",
+      "legacy_password": "<LEGACY_PASSWORD_HASH>",
+      "name": "<ROUTER_NAME>",
+      "password": "<ADMIN_PASSWORD_HASH>"
+    }
+  }
+}

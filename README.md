@@ -62,6 +62,7 @@ ssh -F NUL -i ./rd08-keys/id_rsa_rd08 \
 - [docs/rd08-1.1.123-ssh-unlock.md](docs/rd08-1.1.123-ssh-unlock.md)：完整步骤、载荷原理、实测过程、坑和回滚
 - [tools/rd08_ssh_unlock.py](tools/rd08_ssh_unlock.py)：生成密钥/stage、LAN HTTP、发送注入、检查端口
 - [tools/miwifi_backup.py](tools/miwifi_backup.py)：小米配置备份的离线解密、重加密与字段检查
+- [examples/rd08-1.1.123-config.sanitized.json](examples/rd08-1.1.123-config.sanitized.json)：脱敏后的配置样例
 - [templates/cleanup_rd08.sh](templates/cleanup_rd08.sh)：清理临时 SSH 并恢复 dropbear 启动脚本
 
 ## 配置备份加解密
@@ -86,6 +87,7 @@ py -3 tools/miwifi_backup.py encrypt config.json repacked.tar.gz \
 - `cfg_backup.des` 是模块列表；`cfg_backup.mbu` 是加密 JSON（AES-128 CBC 变体），密钥由 SN 前 5 位 + LAN MAC 派生，备份与设备绑定。
 - `mi_lan_info` 保存 `network.lan` 和 `dhcp.lan`，因此 `ra`、`ra_dns`、`dns_service`、`dhcpv6`、`ra_flags` 等 IPv6 配置也在备份中。
 - 解密后的 JSON 包含 Wi-Fi、管理员和宽带凭据，不要提交到仓库或公开分享。
+- `examples/rd08-1.1.123-config.sanitized.json` 是脱敏样例：Wi-Fi、管理员凭据、SSID、MAC、ClientID、DNS 等已替换为 `<...>` 占位符；结构和 IPv6/DHCP 关键项保持原样，不能直接用于恢复。
 
 ## 安全约束
 
